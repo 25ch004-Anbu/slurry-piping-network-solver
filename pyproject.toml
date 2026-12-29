@@ -1,0 +1,34 @@
+[project]
+name = "slurry-piping-network-solver"
+version = "1.0.0"
+description = "Newtonian Colebrook-White & non-Newtonian Power-Law/Metzner-Reed pipe hydraulics, pump-curve vs system-curve duty-point matcher, and Hardy Cross looped piping network solver."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Anbuselvan", email = "25ch004-Anbu@users.noreply.github.com" }]
+dependencies = [
+    "matplotlib>=3.8",
+    "numpy>=1.26",
+    "scipy>=1.11",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+slurry-piping-network-solver = "slurry_pipe.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/slurry_pipe"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
